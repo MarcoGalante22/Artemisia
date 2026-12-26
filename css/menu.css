@@ -1,0 +1,12 @@
+.menu-page { padding-top: 8rem; min-height: 80vh; text-align: center; }
+.category-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 2rem 0; }
+.category-tabs button { padding: .5rem 1.4rem; border: 1px solid var(--color-teal); border-radius: 99px; background: none; color: var(--color-teal); font: inherit; }
+.category-tabs button[aria-pressed="true"] { background: var(--color-teal); color: #fff; }
+.menu-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 4rem; text-align: left; }
+.menu-item { padding: 1.2rem 0; border-bottom: 1px solid var(--color-border); }
+.menu-item-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; color: var(--color-teal); }
+.menu-item-heading span { font: 600 1.3rem var(--font-display); white-space: nowrap; }
+.menu-item p { color: var(--color-reddish-brown); font-weight: 400; font-size: .9rem; }
+.language-switch { position: fixed; z-index: 10; right: 16px; bottom: 16px; display: flex; padding: 4px; }
+.language-switch button { border: 0; border-radius: 99px; padding: .5rem 1rem; background: none; font: 500 .85rem Montserrat, sans-serif; }
+.language-switch button[aria-pressed="true"] { background: var(--color-teal); color: #fff; }

@@ -1,0 +1,120 @@
+:root {
+  --color-cream: #f8f3e7;
+  --color-teal: #0f5e63;
+  --color-foreground: #0c0a09;
+  --color-secondary: #44403c;
+  --color-accent: #a16207;
+  --color-reddish-brown: #7a3b2e;
+  --color-border: #d6d3d1;
+  --font-display: Cormorant, Georgia, serif;
+  --glass-background: rgb(255 255 255 / .55);
+}
+* { box-sizing: border-box; margin: 0; }
+/* Keeps "display" rules (e.g. .button) from revealing hidden elements. */
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { background: var(--color-cream); color: var(--color-secondary); font: 300 1rem/1.8 Montserrat, sans-serif; overflow-x: clip; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; color: var(--color-teal); line-height: 1.15; }
+h1 { font-size: clamp(2.8rem, 8vw, 6rem); }
+h2 { font-size: clamp(2rem, 5vw, 3.4rem); margin-bottom: 1rem; }
+h3 { font-size: 1.7rem; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-underline-offset: 4px; }
+a, button { cursor: pointer; transition: color .25s, background-color .25s; }
+a:hover { color: var(--color-accent); }
+:focus-visible { outline: 2px solid var(--color-foreground); outline-offset: 3px; }
+
+.glass { background: var(--glass-background); backdrop-filter: blur(16px) saturate(1.6); border: 1px solid #fff; box-shadow: inset 0 1px 2px #fff, 0 8px 30px rgb(68 64 60 / .12); border-radius: 99px; }
+.site-header { position: fixed; z-index: 10; inset: 12px 12px auto; display: flex; justify-content: space-between; align-items: center; padding: .4rem 1.2rem; }
+.site-header img { height: 46px; }
+.site-header nav { display: flex; gap: 1.5rem; font-size: .85rem; }
+.scroll-progress { position: fixed; z-index: 11; top: 0; left: 0; width: 100%; height: 2px; background: var(--color-accent); transform-origin: left; transform: scaleX(0); }
+.button { display: inline-block; padding: .8rem 2rem; border: 0; border-radius: 99px; background: var(--color-accent); color: #fff; font: 500 .9rem Montserrat, sans-serif; text-decoration: none; }
+.button:hover { background: var(--color-teal); color: #fff; }
+
+section, .site-footer { padding: clamp(4rem, 10vw, 8rem) max(6vw, calc(50vw - 540px)); }
+.hero { min-height: 100svh; display: grid; place-content: center; justify-items: center; text-align: center; gap: 1.5rem; position: relative; }
+.hero img.hero-logo { width: min(240px, 60vw); }
+.diet-list { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; padding: 0; list-style: none; color: var(--color-teal); font-size: .9rem; }
+.diet-list li { border-block: 1px solid var(--color-border); padding: .3rem 0; }
+.botanical { position: absolute; width: clamp(60px, 13vw, 180px); bottom: 0; transform-origin: bottom; animation: sway 9s ease-in-out infinite alternate; pointer-events: none; }
+.botanical-left { left: 0; }
+.botanical-right { right: 0; scale: -1 1; }
+@keyframes sway { to { rotate: 4deg; } }
+
+.chapter { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; margin-bottom: 5rem; }
+.chapter:nth-child(even) .arch { order: 2; }
+.arch { aspect-ratio: 4/5; max-width: 380px; width: 100%; justify-self: center; overflow: hidden; border-radius: 999px 999px 4px 4px; background: linear-gradient(160deg, #cfe0d8, #e9dcc0); }
+.arch img { width: 100%; height: 120%; object-fit: cover; translate: 0 calc(var(--view-progress, .5) * -16%); }
+.reveal { clip-path: inset(100% 0 0 0 round 999px 999px 0 0); transition: clip-path 1.4s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-visible { clip-path: inset(0); }
+
+.dishes { text-align: center; }
+.carousel { position: relative; height: clamp(300px, 42vw, 460px); touch-action: pan-y; }
+.dish { position: absolute; left: 50%; top: 50%; width: clamp(160px, 30vw, 300px); aspect-ratio: 1; margin: calc(clamp(160px, 30vw, 300px) / -2); will-change: transform; }
+.dish img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 24px 20px rgb(68 64 60 / .35)); }
+.dish-placeholder { width: 100%; height: 100%; display: grid; place-content: center; border-radius: 50%; border: 18px solid #fff; background: #dbe6dc; box-shadow: 0 24px 40px rgb(68 64 60 / .25); font: 1.5rem var(--font-display); color: var(--color-teal); }
+.carousel-controls { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
+.carousel-controls button { width: 48px; height: 48px; font-size: 1.4rem; color: var(--color-teal); }
+
+#historia { padding-bottom: 2rem; }
+.chapter:last-child { margin-bottom: 0; }
+.dishes { padding-top: 2rem; }
+
+/* Visit section: four arched doors over a teal background. */
+#visitanos { position: relative; overflow: hidden; background: var(--color-teal); color: var(--color-cream); text-align: center; }
+#visitanos h2 { color: var(--color-cream); margin-bottom: 3rem; }
+#visitanos .botanical { filter: brightness(0) invert(1); opacity: .25; }
+.doors { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; padding: 0; list-style: none; }
+.door:nth-child(even) { margin-top: 2.5rem; }
+.door:nth-child(2) { transition-delay: 80ms; }
+.door:nth-child(3) { transition-delay: 160ms; }
+.door:nth-child(4) { transition-delay: 240ms; }
+.door a { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1rem; height: 100%; min-height: 340px; padding: 3rem 1rem 2rem; border: 1px solid rgb(248 243 231 / .5); border-radius: 999px 999px 4px 4px; text-decoration: none; }
+.door a::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--color-cream); transform: translateY(101%); transition: transform .3s cubic-bezier(.23,1,.32,1); }
+.door a:focus-visible { color: var(--color-teal); outline-color: var(--color-accent); outline-offset: -6px; }
+.door a:focus-visible::before { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .door a:hover { color: var(--color-teal); }
+  .door a:hover::before { transform: none; }
+}
+.door svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }
+.door strong { font: 500 1.8rem/1.2 var(--font-display); }
+
+.map { width: 100%; height: 380px; border: 0; margin-top: 2rem; border-radius: 4px; }
+
+/* Opening sequence: logo, tagline, diet labels, plates and branches enter one after another. */
+.hero { overflow: hidden; }
+.hero > :not(.botanical, .hero-plate) { position: relative; z-index: 1; }
+.hero-tagline { font-size: clamp(1.8rem, 4vw, 3rem); font-style: italic; }
+.hero-plate { position: absolute; width: clamp(130px, 27vw, 400px); border-radius: 50%; filter: drop-shadow(0 24px 24px rgb(68 64 60 / .3)); pointer-events: none; animation: roll-in 1.6s cubic-bezier(.23,1,.32,1) both; }
+.hero-plate-top { top: -4vw; left: -6vw; }
+.hero-plate-side { top: 18%; right: -10vw; animation-delay: .15s; }
+.hero-plate-bottom { bottom: -9vw; left: 16%; width: clamp(110px, 18vw, 270px); animation-delay: .3s; }
+@keyframes roll-in { from { opacity: 0; transform: scale(.9) rotate(-90deg); } }
+.hero .botanical { animation: grow 1.8s cubic-bezier(.23,1,.32,1) both, sway 9s 1.8s ease-in-out infinite alternate; }
+@keyframes grow { from { clip-path: inset(100% 0 0 0); } }
+.hero-logo, .hero-tagline, .diet-list, .scroll-arrow { animation: rise .9s cubic-bezier(.23,1,.32,1) both; }
+.hero-tagline { animation-delay: .35s; }
+.diet-list { animation-delay: .55s; }
+.scroll-arrow { animation-delay: .8s; color: var(--color-teal); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+.scroll-arrow svg { display: block; animation: bob 1.8s ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(10px); } }
+.site-footer { border-top: 1px solid var(--color-border); text-align: center; padding-block: 3rem; font-size: .85rem; }
+
+@media (max-width: 700px) {
+  .chapter { grid-template-columns: 1fr; }
+  .doors { grid-template-columns: 1fr 1fr; }
+  .door:nth-child(even) { margin-top: 0; }
+  .hero-plate-bottom { display: none; }
+  .hero-plate-top { top: 60px; left: -60px; }
+  .hero-plate-side { top: auto; bottom: -40px; right: -50px; }
+  .chapter:nth-child(even) .arch { order: 0; }
+  .site-header nav a:not(:last-child) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { clip-path: none; }
+  .arch img { translate: none; }
+}
